@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. This project follows [Semantic Versioning](https://semver.org/).
 
+## 1.0.7 — 2026-12-29
+
+### Added
+- **🎙️ Dictation text entry (口述文字录入)**: paste or dictate a whole block of time segments via your keyboard's voice-to-text input, preview and edit every parsed row inline, and write them cleanly to Markdown. Available from the command palette (`Batch back-fill from text`), the timeline view header, and the punch-in grid footer.
+- **Smart parsing & conflict guard**: supports mixed Chinese/Arabic/colon times, spoken self-corrections, monotonic AM/PM inference anchored to existing records, automatic cross-midnight splitting (`24:00` / next day `00:00`), and lightweight duration expressions. Overlapping records and unfinished historical `ing` segments are highlighted for explicit resolution — never silently overwritten.
+- **Personal history typo suggestions**: scans your recent 30 days of records offline to surface one-tap suggestion chips for likely transcription typos without auto-rewriting your wording.
+- **Atomic cross-day undo**: undoing a cross-midnight batch write restores all affected day files in one tap.
+
 ## 1.0.6 — 2026-07-24
 
 ### Added
