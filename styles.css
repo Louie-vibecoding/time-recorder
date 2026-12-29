@@ -102,8 +102,16 @@
 
 .is-phone .tr-grid-footer {
   margin-top: var(--size-4-2);
+  gap: var(--size-2-2);
   /* 避开安卓底部导航条/手势区 */
   padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.is-phone .tr-grid-footer button {
+  min-width: 4em;
+  min-height: 40px;
+  padding: var(--size-2-2) var(--size-4-2);
+  font-size: var(--font-ui-small);
 }
 
 /* === Custom Activity Modal === */
@@ -429,4 +437,196 @@
 
 .tr-heat-today {
   box-shadow: inset 0 0 0 2px var(--interactive-accent);
+}
+
+/* === Batch Back-fill Modal（文字批量补录，遵循 L12/L18）=== */
+.tr-batch-title {
+  margin: 0 0 var(--size-4-3);
+}
+
+.tr-batch-date-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-4-2);
+  margin-bottom: var(--size-2-2);
+  flex-wrap: wrap;
+}
+
+.tr-batch-date-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--size-2-2);
+}
+
+.tr-batch-date-controls button {
+  min-height: 36px;
+  min-width: 36px;
+}
+
+.tr-batch-day-hint {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+  margin-bottom: var(--size-4-2);
+}
+
+.tr-batch-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--size-4-2);
+  font-size: var(--font-ui-medium);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.tr-batch-banner {
+  padding: var(--size-2-3);
+  border-radius: var(--radius-s);
+  margin-bottom: var(--size-4-2);
+  background: var(--background-secondary);
+}
+
+.tr-batch-empty-msg {
+  padding: var(--size-4-3);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.tr-batch-preview-list {
+  max-height: 55dvh;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.tr-batch-day-group {
+  margin-bottom: var(--size-4-3);
+}
+
+.tr-batch-group-title {
+  font-size: var(--font-ui-small);
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: var(--size-2-2);
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.tr-batch-ing-card {
+  border: 1px solid var(--color-red);
+  background: rgba(var(--color-red-rgb), 0.08);
+  border-radius: var(--radius-s);
+  padding: var(--size-2-3);
+  margin-bottom: var(--size-2-3);
+}
+
+.tr-batch-ing-text {
+  font-size: var(--font-ui-small);
+  margin-bottom: var(--size-2-2);
+}
+
+.tr-batch-ing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-2-2);
+  align-items: center;
+}
+
+.tr-batch-row {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  padding: var(--size-2-3);
+  margin-bottom: var(--size-2-2);
+  background: var(--background-primary);
+}
+
+.tr-batch-row-warn {
+  border-left: 3px solid var(--color-yellow);
+}
+
+.tr-batch-row-error {
+  border-left: 3px solid var(--color-red);
+  background: rgba(var(--color-red-rgb), 0.05);
+}
+
+.tr-batch-row-skipped {
+  opacity: 0.55;
+}
+
+.tr-batch-row-top {
+  display: flex;
+  align-items: center;
+  gap: var(--size-2-2);
+  margin-bottom: var(--size-2-2);
+  flex-wrap: wrap;
+}
+
+.tr-batch-time-input {
+  width: 4.5em;
+  padding: 2px 6px;
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-small);
+  text-align: center;
+}
+
+.tr-batch-dash {
+  color: var(--text-muted);
+}
+
+.tr-batch-cat-badge {
+  font-size: var(--font-ui-smaller);
+  padding: 2px 6px;
+  border-radius: var(--radius-s);
+  background: var(--background-secondary);
+  margin-left: auto;
+}
+
+.tr-batch-cat-other {
+  background: rgba(var(--color-yellow-rgb), 0.22);
+}
+
+.tr-batch-del-btn {
+  min-width: 28px;
+  padding: 2px 6px;
+}
+
+.tr-batch-act-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  font-size: var(--font-ui-small);
+}
+
+.tr-batch-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-2-2);
+  align-items: center;
+  margin-top: var(--size-2-2);
+}
+
+.tr-batch-chips:empty {
+  display: none;
+}
+
+.tr-batch-tag {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+.tr-batch-tag-error {
+  color: var(--text-error);
+}
+
+.tr-batch-chip-btn {
+  font-size: var(--font-ui-smaller);
+  padding: 2px 8px;
+  min-height: 28px;
+}
+
+.tr-batch-chip-suggest {
+  border-color: var(--interactive-accent);
+}
+
+.is-phone .tr-batch-footer {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }

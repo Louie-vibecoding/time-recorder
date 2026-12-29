@@ -29,6 +29,7 @@ export class TimelineView extends ItemView {
     private settings: TimeRecorderSettings,
     private recordsFile: RecordsFileManager,
     private onDataChanged?: () => void,
+    private openBatch?: (date: string) => void,
   ) {
     super(leaf);
   }
@@ -83,6 +84,13 @@ export class TimelineView extends ItemView {
       this.currentDate = getTodayDateString();
       void this.render();
     });
+
+    if (this.openBatch) {
+      const batchBtn = header.createEl("button", { text: t("tlBatch") });
+      batchBtn.addEventListener("click", () => {
+        this.openBatch?.(this.currentDate);
+      });
+    }
 
     // Timeline body
     const body = this.container.createDiv({ cls: "tr-timeline-body" });

@@ -20,6 +20,7 @@ export class GridModal extends Modal {
     private openSummary?: () => void,
     private openTimeline?: () => void,
     private openFlash?: () => void,
+    private openBatch?: () => void,
   ) {
     super(app);
   }
@@ -77,6 +78,12 @@ export class GridModal extends Modal {
     flashBtn.addEventListener("click", () => {
       this.close();
       this.openFlash?.();
+    });
+
+    const batchBtn = footer.createEl("button", { text: t("btnBatch") });
+    batchBtn.addEventListener("click", () => {
+      this.close();
+      this.openBatch?.();
     });
 
     const closeBtn = footer.createEl("button", { text: t("btnClose") });

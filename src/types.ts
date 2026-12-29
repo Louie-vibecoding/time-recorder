@@ -41,10 +41,17 @@ export interface TimeRecorderSettings {
   categories: Category[];
 }
 
-/** A single undo step. */
+/** Snapshot of one file before a write, used by UndoEntry. */
+export interface UndoFileSnapshot {
+  filePath: string;
+  beforeLines: string[];
+}
+
+/** A single undo step. Supports multi-file atomic restore (e.g., cross-midnight batch backfill). */
 export interface UndoEntry {
   filePath: string;
   beforeLines: string[];     // full file lines snapshot before the change
+  extraFiles?: UndoFileSnapshot[];
   description: string;       // human-readable, e.g., "Punched in 学习 at 16:05"
   timestamp: number;
 }

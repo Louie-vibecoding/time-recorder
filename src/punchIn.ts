@@ -63,7 +63,7 @@ export async function punchIn(
   await mgr.writeDayContent(args.date, after);
 }
 
-/** Undo the last punch-in. Restores the file to its prior state. */
+/** Undo the last action. Restores all affected files atomically to their prior state. */
 export async function undoLast(
   mgr: RecordsFileManager,
   undo: UndoStack,
@@ -72,5 +72,10 @@ export async function undoLast(
   if (!entry) return false;
   const restored = entry.beforeLines.join("\n");
   await mgr.writeRawByPath(entry.filePath, restored);
+  if (entry.extraFiles) {
+    for (const f of entry.extraFiles) {
+      await mgr.writeRawByPath(f.filePath, f.beforeLines.join("\n"));
+    }
+  }
   return true;
 }

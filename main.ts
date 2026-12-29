@@ -14,6 +14,7 @@ import { splitDuplicateLeaves } from "./src/leafDedup";
 import { getLang, setLangOverride, t } from "./src/i18n";
 import { defaultSettingsFor } from "./src/settings";
 import { openFlashNote } from "./src/flashNote";
+import { BatchBackfillModal } from "./src/BatchBackfillModal";
 
 export default class TimeRecorderPlugin extends Plugin {
   settings!: TimeRecorderSettings;
@@ -80,7 +81,14 @@ export default class TimeRecorderPlugin extends Plugin {
 
     this.registerView(
       VIEW_TYPE_TIMELINE,
-      (leaf) => new TimelineView(leaf, this.settings, this.recordsFile, () => void this.refreshAll()),
+      (leaf) =>
+        new TimelineView(
+          leaf,
+          this.settings,
+          this.recordsFile,
+          () => void this.refreshAll(),
+          (date) => this.openBatchBackfillModal(date),
+        ),
     );
 
     // Single file-watch handler for both status + summary
@@ -107,6 +115,12 @@ export default class TimeRecorderPlugin extends Plugin {
       id: "flash-note",
       name: "Flash note (jump to note end)",
       callback: () => void openFlashNote(this.app, this),
+    });
+
+    this.addCommand({
+      id: "batch-backfill",
+      name: "Batch back-fill from text",
+      callback: () => this.openBatchBackfillModal(),
     });
   }
 
@@ -182,6 +196,18 @@ export default class TimeRecorderPlugin extends Plugin {
       () => void this.activateSummaryView(),
       () => void this.activateTimelineView(),
       () => void openFlashNote(this.app, this),
+      () => this.openBatchBackfillModal(),
+    ).open();
+  }
+
+  openBatchBackfillModal(initialDate?: string) {
+    new BatchBackfillModal(
+      this.app,
+      this.settings,
+      this.recordsFile,
+      this.undoStack,
+      () => void this.refreshAll(),
+      initialDate,
     ).open();
   }
 
