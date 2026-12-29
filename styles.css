@@ -464,6 +464,17 @@
   min-width: 36px;
 }
 
+.tr-batch-date-input {
+  min-height: 36px;
+  padding: 4px 10px;
+}
+
+/* 手机端 Obsidian 原生 date 输入框日历图标定位在左侧，留出足够左内边距避免与年份重叠（L15） */
+.is-mobile .tr-batch-date-input {
+  padding-inline-start: 2.4em !important;
+  padding-inline-end: 0.75em;
+}
+
 .tr-batch-day-hint {
   font-size: var(--font-ui-smaller);
   color: var(--text-muted);

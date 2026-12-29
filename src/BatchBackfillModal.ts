@@ -86,7 +86,10 @@ export class BatchBackfillModal extends Modal {
 
     const navWrap = dateRow.createDiv({ cls: "tr-batch-date-controls" });
     const prevBtn = navWrap.createEl("button", { text: "‹" });
-    const dateInput = navWrap.createEl("input", { type: "date" });
+    const dateInput = navWrap.createEl("input", {
+      type: "date",
+      cls: "tr-batch-date-input",
+    });
     dateInput.value = toHtmlDate(this.baseDate);
     const nextBtn = navWrap.createEl("button", { text: "›" });
 
